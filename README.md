@@ -73,8 +73,8 @@ Inside the app press ? for keyboard shortcuts.
 
  - **Dashboard**: your activity feed, your repositories and stars, and a contribution heatmap with streaks and highlights.
  - **Profiles**: true-color avatars, bio, pinned repositories, contribution graph, profile README, repos, stars, followers, following, organizations and activity. Follow or unfollow with one key.
- - **Repositories**: README rendered as Markdown, language breakdown, a file browser with syntax-highlighted source, issues, pull requests, commits, releases and contributors. Star or unstar, or copy the clone command.
- - **Issues and pull requests**: the whole conversation (comments, reviews, reactions, timeline events), merge status, colored diffs and the commit list.
+ - **Repositories**: README rendered as Markdown, language breakdown, a file browser with syntax-highlighted source, image, GIF, SVG and video previews (videos need [ffmpeg](https://ffmpeg.org/)), CSV / TSV tables, issues, pull requests, commits, releases and contributors. Star or unstar, or copy the clone command.
+ - **Issues and pull requests**: the whole conversation (comments, reviews, reactions, timeline events), merge status, colored diffs and the commit list. Open new issues and comment, with a Markdown preview.
  - **Search**: repositories, users, issues and pull requests, and code, with GitHub's search qualifiers.
  - **Explore**: trending repositories for today, this week, this month or this year, filtered by language.
  - **Notifications**: unread, participating or all, with mark as read.
@@ -155,9 +155,10 @@ Press <kbd>?</kbd> anywhere to see the shortcuts.
 | <kbd>y</kbd> | Copy the current URL |
 | <kbd>r</kbd> | Refresh |
 | <kbd>C</kbd> | Create a repository |
+| <kbd>N</kbd> | New issue (repository, issue) |
 | <kbd>s</kbd> | Star / unstar (repository) |
 | <kbd>f</kbd> | Follow / unfollow (profile) |
-| <kbd>c</kbd> | Copy the clone command (repository) or file contents (file) |
+| <kbd>c</kbd> | Copy the clone command (repository), comment (issue, pull request) or copy file contents (file) |
 | <kbd>t</kbd> | Cycle open / closed / all (repository issues and pull requests) |
 | <kbd>m</kbd> <kbd>M</kbd> | Mark read / mark all read (notifications) |
 | <kbd>a</kbd> <kbd>A</kbd> | Next / previous language (explore) |

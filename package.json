@@ -17,6 +17,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "chalk": "^5.6.2",
     "cli-highlight": "^2.1.11",
     "cli-truncate": "^4.0.0",
@@ -24,8 +25,10 @@
     "ink": "^6.8.0",
     "jpeg-js": "^0.4.4",
     "marked": "^15.0.12",
+    "omggif": "^1.0.10",
     "pngjs": "^7.0.0",
     "react": "^19.3.1",
+    "slice-ansi": "^10.0.1",
     "string-width": "^7.2.0",
     "wrap-ansi": "^9.0.2"
   },
@@ -92,8 +95,8 @@
         "ul": [
           "**Dashboard**: your activity feed, your repositories and stars, and a contribution heatmap with streaks and highlights.",
           "**Profiles**: true-color avatars, bio, pinned repositories, contribution graph, profile README, repos, stars, followers, following, organizations and activity. Follow or unfollow with one key.",
-          "**Repositories**: README rendered as Markdown, language breakdown, a file browser with syntax-highlighted source, issues, pull requests, commits, releases and contributors. Star or unstar, or copy the clone command.",
-          "**Issues and pull requests**: the whole conversation (comments, reviews, reactions, timeline events), merge status, colored diffs and the commit list.",
+          "**Repositories**: README rendered as Markdown, language breakdown, a file browser with syntax-highlighted source, image, GIF, SVG and video previews (videos need [ffmpeg](https://ffmpeg.org/)), CSV / TSV tables, issues, pull requests, commits, releases and contributors. Star or unstar, or copy the clone command.",
+          "**Issues and pull requests**: the whole conversation (comments, reviews, reactions, timeline events), merge status, colored diffs and the commit list. Open new issues and comment, with a Markdown preview.",
           "**Search**: repositories, users, issues and pull requests, and code, with GitHub's search qualifiers.",
           "**Explore**: trending repositories for today, this week, this month or this year, filtered by language.",
           "**Notifications**: unread, participating or all, with mark as read.",
@@ -267,6 +270,10 @@
               "Create a repository"
             ],
             [
+              "<kbd>N</kbd>",
+              "New issue (repository, issue)"
+            ],
+            [
               "<kbd>s</kbd>",
               "Star / unstar (repository)"
             ],
@@ -276,7 +283,7 @@
             ],
             [
               "<kbd>c</kbd>",
-              "Copy the clone command (repository) or file contents (file)"
+              "Copy the clone command (repository), comment (issue, pull request) or copy file contents (file)"
             ],
             [
               "<kbd>t</kbd>",

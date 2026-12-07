@@ -108,3 +108,24 @@ test("languageFor maps file names to highlight.js languages", () => {
     assert.equal(languageFor("a/b/Makefile"), "makefile");
     assert.equal(languageFor("x.py"), "python");
 });
+
+test("mediaKind picks a preview from the file name", async () => {
+    const { mediaKind, fitCells } = await import("../lib/render/image.js");
+    assert.equal(mediaKind("a/b/logo.PNG"), "image");
+    assert.equal(mediaKind("demo.gif"), "image");
+    assert.equal(mediaKind("icon.svg"), "svg");
+    assert.equal(mediaKind("clip.mp4"), "video");
+    assert.equal(mediaKind("data.tsv"), "tsv");
+    assert.equal(mediaKind("index.js"), null);
+    assert.deepEqual(fitCells(200, 100, 50, 50), { cols: 50, rows: 13 });
+});
+
+test("CSV parser handles quotes, escapes and newlines", async () => {
+    const { parseDelimited, renderTable } = await import("../lib/render/table.js");
+    assert.deepEqual(parseDelimited('a,b\r\n"x, y","say ""hi""\nthere"\n'), [["a", "b"], ["x, y", 'say "hi"\nthere']]);
+    assert.deepEqual(parseDelimited("a\tb\n1\t2", "\t"), [["a", "b"], ["1", "2"]]);
+    const t = renderTable("n,v\nx,10\ny,2\n");
+    assert.equal(t.rows, 2);
+    assert.equal(t.cols, 2);
+    assert.match(strip(t.body[2]), /^x +│ +10$/);
+});
