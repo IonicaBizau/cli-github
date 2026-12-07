@@ -1,6 +1,6 @@
 {
   "name": "cli-github",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.",
   "main": "lib/index.js",
   "preferGlobal": "true",
@@ -154,6 +154,9 @@
       },
       {
         "p": "If none of them works, you are asked for a [personal access token](https://github.com/settings/tokens/new?description=CLI%20GitHub&scopes=repo,read:org,notifications,user,delete_repo). It is saved to `~/.github-config.json` with `0600` permissions. Press <kbd>L</kbd> in the app to log out."
+      },
+      {
+        "p": "To record a demo without showing your own account, set `CLI_GITHUB_VIEW_AS=<login>`. The app then shows that user's public dashboard, read-only: starring, following, creating repositories and notifications are disabled."
       },
       {
         "h2": "Keyboard shortcuts"
@@ -317,7 +320,7 @@
       {
         "img": {
           "source": "/screenshots/dashboard.png",
-          "title": "Activity feed with your profile in the sidebar"
+          "title": "Dashboard feed (viewing as @izuzak)"
         }
       },
       {
@@ -335,7 +338,16 @@
       {
         "img": {
           "source": "/screenshots/profile.png",
-          "title": "Profile with avatar, pinned repositories and contribution graph"
+          "title": "@torvalds: avatar, pinned repositories and contribution graph"
+        }
+      },
+      {
+        "h3": "Another profile"
+      },
+      {
+        "img": {
+          "source": "/screenshots/profile-2.png",
+          "title": "@LindaHaviv"
         }
       },
       {
@@ -344,7 +356,7 @@
       {
         "img": {
           "source": "/screenshots/repo.png",
-          "title": "Repository with README, languages and topics"
+          "title": "torvalds/GuitarPedal: README, languages and stats"
         }
       },
       {
@@ -362,7 +374,7 @@
       {
         "img": {
           "source": "/screenshots/pull-request.png",
-          "title": "Pull request conversation"
+          "title": "Pull request conversation with reactions and timeline"
         }
       },
       {
@@ -393,7 +405,7 @@
         }
       },
       {
-        "h3": "Keyboard shortcuts overlay"
+        "h3": "Keyboard shortcuts"
       },
       {
         "img": {

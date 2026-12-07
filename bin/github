@@ -55,6 +55,12 @@ const app = render(html`<${Splash} />`, { exitOnCtrlC: true });
 let session = null, error = null;
 try {
     session = await autoLogin();
+    // Read-only "view as" mode: show the app as another user would see it (public data only).
+    // Used for screenshots and demos; nothing is starred, followed or created.
+    const viewAs = process.env.CLI_GITHUB_VIEW_AS;
+    if (session && viewAs) {
+        session = { ...session, user: await session.client.get(`/users/${encodeURIComponent(viewAs)}`), readOnly: true };
+    }
 } catch (e) {
     error = e.cause?.code === "ENOTFOUND" ? "Can't reach GitHub. Check your internet connection." : e.message;
 }

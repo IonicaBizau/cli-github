@@ -124,6 +124,9 @@ CLI GitHub uses the first of these that works:
 
 If none of them works, you are asked for a [personal access token](https://github.com/settings/tokens/new?description=CLI%20GitHub&scopes=repo,read:org,notifications,user,delete_repo). It is saved to `~/.github-config.json` with `0600` permissions. Press <kbd>L</kbd> in the app to log out.
 
+
+To record a demo without showing your own account, set `CLI_GITHUB_VIEW_AS=<login>`. The app then shows that user's public dashboard, read-only: starring, following, creating repositories and notifications are disabled.
+
 ## Keyboard shortcuts
 
 
@@ -175,7 +178,7 @@ Press <kbd>?</kbd> anywhere to see the shortcuts.
 
 ### Dashboard
 
-![](/screenshots/dashboard.png "Activity feed with your profile in the sidebar")
+![](/screenshots/dashboard.png "Dashboard feed (viewing as @izuzak)")
 
 ### Contributions
 
@@ -183,11 +186,15 @@ Press <kbd>?</kbd> anywhere to see the shortcuts.
 
 ### Profile
 
-![](/screenshots/profile.png "Profile with avatar, pinned repositories and contribution graph")
+![](/screenshots/profile.png "@torvalds: avatar, pinned repositories and contribution graph")
+
+### Another profile
+
+![](/screenshots/profile-2.png "@LindaHaviv")
 
 ### Repository
 
-![](/screenshots/repo.png "Repository with README, languages and topics")
+![](/screenshots/repo.png "torvalds/GuitarPedal: README, languages and stats")
 
 ### Source code
 
@@ -195,7 +202,7 @@ Press <kbd>?</kbd> anywhere to see the shortcuts.
 
 ### Pull request
 
-![](/screenshots/pull-request.png "Pull request conversation")
+![](/screenshots/pull-request.png "Pull request conversation with reactions and timeline")
 
 ### Diff
 
@@ -209,7 +216,7 @@ Press <kbd>?</kbd> anywhere to see the shortcuts.
 
 ![](/screenshots/explore.png "Trending repositories by language")
 
-### Keyboard shortcuts overlay
+### Keyboard shortcuts
 
 ![](/screenshots/help.png "Keyboard shortcuts")
 ## :question: Get Help
