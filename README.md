@@ -49,7 +49,7 @@ Then, run `github --help` to see what the CLI tool can do.
 
 ```
 $ github --help
-cli-github 2.1.0 — A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
+cli-github 2.2.0 — A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
 
 Usage:
   github                  open your dashboard
