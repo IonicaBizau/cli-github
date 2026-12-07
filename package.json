@@ -1,14 +1,15 @@
 {
   "name": "cli-github",
-  "version": "1.8.20",
-  "description": "A fancy GitHub client for command line.",
+  "version": "2.0.0",
+  "description": "A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.",
   "main": "lib/index.js",
   "preferGlobal": "true",
   "bin": {
     "github": "./bin/github"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node bin/github",
+    "test": "node --test test/*.test.js"
   },
   "author": "Ionică Bizău <bizauionica@gmail.com> (https://ionicabizau.net)",
   "contributors": [
@@ -16,21 +17,18 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "cli-box": "^6.0.5",
-    "cli-update": "^3.2.2",
-    "couleurs": "^6.0.6",
-    "github": "^7.1.0",
-    "idy": "^1.2.5",
-    "image-to-ascii": "^3.0.5",
-    "keypress": "0.2.1",
-    "le-table": "^6.1.4",
-    "moment": "^2.17.1",
-    "overlap": "^2.2.5",
-    "promptify": "^1.0.1",
-    "request": "^2.79.0",
-    "xml2js": "^0.4.17"
+    "chalk": "^5.6.2",
+    "cli-highlight": "^2.1.11",
+    "cli-truncate": "^4.0.0",
+    "htm": "^3.1.1",
+    "ink": "^6.8.0",
+    "jpeg-js": "^0.4.4",
+    "marked": "^15.0.12",
+    "pngjs": "^7.0.0",
+    "react": "^19.3.1",
+    "string-width": "^7.2.0",
+    "wrap-ansi": "^9.0.2"
   },
-  "devDependencies": {},
   "repository": {
     "type": "git",
     "url": "git@github.com:IonicaBizau/cli-github.git"
@@ -39,7 +37,11 @@
     "github",
     "command",
     "line",
-    "geek"
+    "geek",
+    "tui",
+    "terminal",
+    "client",
+    "ink"
   ],
   "bugs": {
     "url": "https://github.com/IonicaBizau/cli-github/issues"
@@ -88,29 +90,32 @@
     ],
     "installation": [
       {
-        "h2": "Prerequisites"
+        "img": {
+          "source": "/screenshots/demo.gif",
+          "title": "CLI GitHub demo"
+        }
+      },
+      {
+        "h2": "Features"
       },
       {
         "ul": [
-          "[NodeJS](http://nodejs.org/)",
-          [
-            "[GraphicsMagick](http://www.graphicsmagick.org/)",
-            "",
-            {
-              "code": {
-                "language": "sh",
-                "content": [
-                  "# Ubuntu",
-                  "$ sudo apt-get install graphicsmagick",
-                  "# Fedora",
-                  "$ sudo dnf install GraphicsMagick",
-                  "# Mac OS X",
-                  "$ brew install graphicsmagick"
-                ]
-              }
-            }
-          ]
+          "**Dashboard**: your activity feed, your repositories and stars, and a contribution heatmap with streaks and highlights.",
+          "**Profiles**: true-color avatars, bio, pinned repositories, contribution graph, profile README, repos, stars, followers, following, organizations and activity. Follow or unfollow with one key.",
+          "**Repositories**: README rendered as Markdown, language breakdown, a file browser with syntax-highlighted source, issues, pull requests, commits, releases and contributors. Star or unstar, or copy the clone command.",
+          "**Issues and pull requests**: the whole conversation (comments, reviews, reactions, timeline events), merge status, colored diffs and the commit list.",
+          "**Search**: repositories, users, issues and pull requests, and code, with GitHub's search qualifiers.",
+          "**Explore**: trending repositories for today, this week, this month or this year, filtered by language.",
+          "**Notifications**: unread, participating or all, with mark as read.",
+          "**Inbox**: issues and pull requests assigned to you, created by you, mentioning you or waiting for your review.",
+          "Create repositories, open anything in the browser, copy URLs, browse back and forward through history."
         ]
+      },
+      {
+        "h2": "Requirements"
+      },
+      {
+        "p": "[Node.js](https://nodejs.org/) 20 or newer and a terminal with true-color support (iTerm2, Kitty, WezTerm, Ghostty, Windows Terminal, GNOME Terminal…)."
       },
       {
         "h2": "Installation"
@@ -125,71 +130,203 @@
       },
       {
         "code": {
-          "content": "$ github"
+          "language": "sh",
+          "content": [
+            "$ github                  # your dashboard",
+            "$ github torvalds         # a profile",
+            "$ github nodejs/node      # a repository",
+            "$ github nodejs/node#1    # an issue or pull request"
+          ]
         }
       },
       {
-        "p": "Use the following key shortcuts to access different GitHub resources:"
+        "h3": "Authentication"
       },
       {
-        "h3": "News Feed"
+        "p": "CLI GitHub uses the first of these that works:"
       },
       {
-        "ul": [
-          "<kbd>SHIFT</kbd> + <kbd>C</kbd>: Create a new repository on GitHub.",
-          "<kbd>SHIFT</kbd> + <kbd>P</kbd>: Visit GitHub profiles (default: your GitHub profile).",
-          "<kbd>SHIFT</kbd> + <kbd>I</kbd>: View the open issues that are assigned to you.",
-          "<kbd>SHIFT</kbd> + <kbd>R</kbd>: View the open pull requests that created by you.",
-          "<kbd>SHIFT</kbd> + <kbd>←</kbd>: Go back in history",
-          "<kbd>SHIFT</kbd> + <kbd>→</kbd>: Go forth in history"
+        "ol": [
+          "the `GITHUB_TOKEN` or `GH_TOKEN` environment variable",
+          "the token saved in `~/.github-config.json` (also used by 1.x)",
+          "the [GitHub CLI](https://cli.github.com/) login (`gh auth token`)"
         ]
       },
       {
-        "h3": "Profile"
+        "p": "If none of them works, you are asked for a [personal access token](https://github.com/settings/tokens/new?description=CLI%20GitHub&scopes=repo,read:org,notifications,user,delete_repo). It is saved to `~/.github-config.json` with `0600` permissions. Press <kbd>L</kbd> in the app to log out."
       },
       {
-        "ul": [
-          "<kbd>SHIFT</kbd> + <kbd>R</kbd>: Fetch user's followers.",
-          "<kbd>SHIFT</kbd> + <kbd>N</kbd>: Fetch user's following.",
-          "<kbd>SHIFT</kbd> + <kbd>M</kbd>: Fetch the organization members."
-        ]
+        "h2": "Keyboard shortcuts"
       },
       {
-        "h3": "User List"
+        "p": "Press <kbd>?</kbd> anywhere to see the shortcuts."
       },
       {
-        "ul": [
-          "<kbd>SHIFT</kbd> + <kbd>P</kbd>: Visit GitHub profiles (default: your GitHub profile)."
-        ]
+        "h3": "Navigation"
+      },
+      {
+        "table": {
+          "headers": [
+            "Key",
+            "Action"
+          ],
+          "rows": [
+            [
+              "<kbd>↑</kbd> <kbd>↓</kbd>",
+              "Move or scroll (also `j` / `k`)"
+            ],
+            [
+              "<kbd>⏎</kbd>",
+              "Open the selected item"
+            ],
+            [
+              "<kbd>Esc</kbd>",
+              "Go back (also `Backspace` and `<`)"
+            ],
+            [
+              "<kbd>></kbd>",
+              "Go forward"
+            ],
+            [
+              "<kbd>Tab</kbd>",
+              "Next tab (also `→`, `l`, `]`; `1`–`9` jump to a tab)"
+            ],
+            [
+              "<kbd>g</kbd> <kbd>G</kbd>",
+              "Top / bottom"
+            ],
+            [
+              "<kbd>Space</kbd>",
+              "Page down (`Ctrl+D` / `Ctrl+U` for half pages)"
+            ]
+          ]
+        }
+      },
+      {
+        "h3": "Go to"
+      },
+      {
+        "table": {
+          "headers": [
+            "Key",
+            "Action"
+          ],
+          "rows": [
+            [
+              "<kbd>d</kbd>",
+              "Dashboard"
+            ],
+            [
+              "<kbd>e</kbd>",
+              "Explore trending repositories"
+            ],
+            [
+              "<kbd>n</kbd>",
+              "Notifications"
+            ],
+            [
+              "<kbd>i</kbd>",
+              "Your issues"
+            ],
+            [
+              "<kbd>p</kbd>",
+              "Your pull requests"
+            ],
+            [
+              "<kbd>u</kbd>",
+              "Your profile"
+            ],
+            [
+              "<kbd>/</kbd>",
+              "Search"
+            ],
+            [
+              "<kbd>:</kbd>",
+              "Go to a user, `owner/repo`, `owner/repo#123` or a GitHub URL"
+            ]
+          ]
+        }
+      },
+      {
+        "h3": "Actions"
+      },
+      {
+        "table": {
+          "headers": [
+            "Key",
+            "Action"
+          ],
+          "rows": [
+            [
+              "<kbd>o</kbd>",
+              "Open the current page in the browser"
+            ],
+            [
+              "<kbd>y</kbd>",
+              "Copy the current URL"
+            ],
+            [
+              "<kbd>r</kbd>",
+              "Refresh"
+            ],
+            [
+              "<kbd>C</kbd>",
+              "Create a repository"
+            ],
+            [
+              "<kbd>s</kbd>",
+              "Star / unstar (repository)"
+            ],
+            [
+              "<kbd>f</kbd>",
+              "Follow / unfollow (profile)"
+            ],
+            [
+              "<kbd>c</kbd>",
+              "Copy the clone command (repository) or file contents (file)"
+            ],
+            [
+              "<kbd>t</kbd>",
+              "Cycle open / closed / all (repository issues and pull requests)"
+            ],
+            [
+              "<kbd>m</kbd> <kbd>M</kbd>",
+              "Mark read / mark all read (notifications)"
+            ],
+            [
+              "<kbd>a</kbd> <kbd>A</kbd>",
+              "Next / previous language (explore)"
+            ],
+            [
+              "<kbd>L</kbd>",
+              "Log out"
+            ],
+            [
+              "<kbd>q</kbd>",
+              "Quit"
+            ]
+          ]
+        }
       },
       {
         "h2": "Screenshots"
       },
       {
-        "h3": "Splashscreen"
+        "h3": "Dashboard"
       },
       {
         "img": {
-          "source": "/screenshots/splashscreen.png",
-          "title": ""
+          "source": "/screenshots/dashboard.png",
+          "title": "Activity feed with your profile in the sidebar"
         }
       },
       {
-        "h3": "News Feed"
+        "h3": "Contributions"
       },
       {
         "img": {
-          "source": "/screenshots/news-feed.png",
-          "title": ""
-        }
-      },
-      {
-        "h3": "Create repository"
-      },
-      {
-        "img": {
-          "source": "/screenshots/create-repo.png",
-          "title": ""
+          "source": "/screenshots/contributions.png",
+          "title": "Contribution heatmap, streaks and highlights"
         }
       },
       {
@@ -198,25 +335,70 @@
       {
         "img": {
           "source": "/screenshots/profile.png",
-          "title": ""
+          "title": "Profile with avatar, pinned repositories and contribution graph"
         }
       },
       {
-        "h3": "Issues"
+        "h3": "Repository"
       },
       {
         "img": {
-          "source": "/screenshots/issues.png",
-          "title": ""
+          "source": "/screenshots/repo.png",
+          "title": "Repository with README, languages and topics"
         }
       },
       {
-        "h3": "Pull Requests"
+        "h3": "Source code"
       },
       {
         "img": {
-          "source": "/screenshots/pull-requests.png",
-          "title": ""
+          "source": "/screenshots/code.png",
+          "title": "Syntax-highlighted file viewer"
+        }
+      },
+      {
+        "h3": "Pull request"
+      },
+      {
+        "img": {
+          "source": "/screenshots/pull-request.png",
+          "title": "Pull request conversation"
+        }
+      },
+      {
+        "h3": "Diff"
+      },
+      {
+        "img": {
+          "source": "/screenshots/diff.png",
+          "title": "Colored pull request diff"
+        }
+      },
+      {
+        "h3": "Search"
+      },
+      {
+        "img": {
+          "source": "/screenshots/search.png",
+          "title": "Searching repositories"
+        }
+      },
+      {
+        "h3": "Explore"
+      },
+      {
+        "img": {
+          "source": "/screenshots/explore.png",
+          "title": "Trending repositories by language"
+        }
+      },
+      {
+        "h3": "Keyboard shortcuts overlay"
+      },
+      {
+        "img": {
+          "source": "/screenshots/help.png",
+          "title": "Keyboard shortcuts"
         }
       }
     ],
@@ -237,5 +419,9 @@
     "bloggify.js",
     "bloggify.json",
     "bloggify/"
-  ]
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
 }

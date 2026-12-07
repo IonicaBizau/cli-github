@@ -1,125 +1,64 @@
 #!/usr/bin/env node
-// Dependencies
-var Box = require("cli-box")
-  , GitHub = new (require("github"))({
-        version: "3.0.0"
-    })
-  , Login = require("../lib/api/login")
-  , Keypress = require("keypress")
-  , CliUpdate = require("cli-update")
-  , Prompt = require("promptify")
-  , Path = require("path")
-  , Config = require("../lib/conf")
-  ;
+import React from "react";
+import { render } from "ink";
+import { html } from "../lib/ui/core.js";
+import App, { Splash } from "../lib/ui/app.js";
+import { autoLogin } from "../lib/auth.js";
+import { parseTarget } from "../lib/util.js";
+import { createRequire } from "node:module";
 
-// Help output
-if (~process.argv.indexOf("-h") || ~process.argv.indexOf("--help")) {
-    return console.log("Usage: github");
+const pkg = createRequire(import.meta.url)("../package.json");
+const args = process.argv.slice(2);
+
+if (args.includes("-h") || args.includes("--help")) {
+    console.log(`${pkg.name} ${pkg.version} — ${pkg.description}
+
+Usage:
+  github                  open your dashboard
+  github <user>           open a profile          (e.g. github torvalds)
+  github <owner/repo>     open a repository       (e.g. github nodejs/node)
+  github <owner/repo#N>   open an issue or PR     (e.g. github nodejs/node#1)
+
+Options:
+  -h, --help              show this help
+  -v, --version           show the version
+
+Authentication: GITHUB_TOKEN, GH_TOKEN, ~/.github-config.json or the gh CLI;
+otherwise you are asked for a personal access token.
+Inside the app press ? for keyboard shortcuts.`);
+    process.exit(0);
+}
+if (args.includes("-v") || args.includes("--version")) {
+    console.log(pkg.version);
+    process.exit(0);
+}
+if (!process.stdout.isTTY || !process.stdin.isTTY) {
+    console.error("cli-github needs an interactive terminal.");
+    process.exit(1);
 }
 
-// Conigure prompt
-Config.prompt = Prompt;
-Config.coloredImages = !!~process.argv.indexOf("--colored-images");
-Keypress(process.stdin);
+const target = args.find(a => !a.startsWith("-"));
+const start = target ? parseTarget(target) : null;
+if (target && !start) {
+    console.error(`Don't know how to open "${target}". Try a user, owner/repo or owner/repo#123.`);
+    process.exit(1);
+}
 
-// Frame handlers
-Config.frameHandlers = require("../lib/frame-handlers");
+// Use the alternate screen so the terminal is restored on exit.
+const leave = () => process.stdout.write("\x1b[?1049l\x1b[?25h");
+process.stdout.write("\x1b[?1049h\x1b[H");
+process.on("exit", leave);
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => process.exit(0));
 
-// Attach GitHub object to Config
-Config._github = GitHub;
+const app = render(html`<${Splash} />`, { exitOnCtrlC: true });
 
-// Configure CLI Update
-Config.cli.update = CliUpdate;
-CliUpdate.navigation = function (data) {
-    data && data.currentFrame && (Config.currentFrame = data.currentFrame);
-};
-
-CliUpdate.changed = function (output) {
-    Config.cache._currentScreen = output;
-};
-
-
-// Set background box
-Config.background = Box({
-    fullscreen: true
-  , marks: {
-        nw: "╔"
-      , n:  "═"
-      , ne: "╗"
-      , e:  "║"
-      , se: "╝"
-      , s:  "═"
-      , sw: "╚"
-      , w:  "║"
-      , b: " "
-    }
-});
-
+let session = null, error = null;
 try {
-var conf = require(Config.CONFIG_PATH);
+    session = await autoLogin();
 } catch (e) {
-    conf = {};
+    error = e.cause?.code === "ENOTFOUND" ? "Can't reach GitHub. Check your internet connection." : e.message;
 }
-for (var key in conf) {
-    Config[key] = conf[key];
-}
-
-// Initialize UI
-var SplashScreen = require("../lib/ui/splash-screen")
-  , MainStream = require("../lib/ui/stream")
-  ;
-
-// Show splashscreen
-SplashScreen.show(function (err, output) {
-    if (err) { throw err; }
-    SplashScreen.updateMessage("Logging in ...");
-
-    // Login user
-    Login(function (err, user) {
-        if (err) {
-            try {
-                var error = JSON.parse(err.message).message;
-            } catch (e) {
-                error = err.toString();
-            }
-            SplashScreen.updateMessage("Failed to login in: " + error);
-            return setTimeout(function () {
-                process.exit();
-            }, 1000);
-        }
-        Config.user = user;
-        SplashScreen.updateMessage("Logged in as: " + user.login + ". Fetching News Feed ...");
-        MainStream(err => {
-            if (err) {
-                console.error(err)
-            }
-        });
-    });
-});
-
-// Listen for the "keypress" event
-process.stdin.on("keypress", function (ch, key) {
-    if (Config.promptRunning) {
-        return;
-    }
-    if (key && key.name === "c" && key.ctrl) {
-        process.exit();
-    }
-    var handlers = Config.frameHandlers[Config.currentFrame] || {};
-    if (key && key.shift && typeof handlers[key.name.toUpperCase()] === "function") {
-        handlers[key.name.toUpperCase()]();
-    }
-
-    if (key && key.shift && key.name === "left") {
-        Config.cli.update.back();
-    }
-
-    if (key && key.shift && key.name === "right") {
-        Config.cli.update.next();
-    }
-});
-
-try {
-process.stdin.setRawMode(true);
-process.stdin.resume();
-} catch (e) {}
+app.rerender(html`<${App} initial=${session} initialError=${error} start=${start} />`);
+await app.waitUntilExit();
+leave();
+process.exit(0);

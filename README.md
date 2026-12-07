@@ -41,23 +41,27 @@
 
 <a href="https://www.buymeacoffee.com/H96WwChMy" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png" alt="Buy Me A Coffee"></a>
 
-> A fancy GitHub client for command line.
+> A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
 
-## Prerequisites
+![](/screenshots/demo.gif "CLI GitHub demo")
+
+## Features
 
 
- - [NodeJS](http://nodejs.org/)
- - [GraphicsMagick](http://www.graphicsmagick.org/)
+ - **Dashboard**: your activity feed, your repositories and stars, and a contribution heatmap with streaks and highlights.
+ - **Profiles**: true-color avatars, bio, pinned repositories, contribution graph, profile README, repos, stars, followers, following, organizations and activity. Follow or unfollow with one key.
+ - **Repositories**: README rendered as Markdown, language breakdown, a file browser with syntax-highlighted source, issues, pull requests, commits, releases and contributors. Star or unstar, or copy the clone command.
+ - **Issues and pull requests**: the whole conversation (comments, reviews, reactions, timeline events), merge status, colored diffs and the commit list.
+ - **Search**: repositories, users, issues and pull requests, and code, with GitHub's search qualifiers.
+ - **Explore**: trending repositories for today, this week, this month or this year, filtered by language.
+ - **Notifications**: unread, participating or all, with mark as read.
+ - **Inbox**: issues and pull requests assigned to you, created by you, mentioning you or waiting for your review.
+ - Create repositories, open anything in the browser, copy URLs, browse back and forward through history.
 
-    ```sh
-    # Ubuntu
-    $ sudo apt-get install graphicsmagick
-    # Fedora
-    $ sudo dnf install GraphicsMagick
-    # Mac OS X
-    $ brew install graphicsmagick
-    ```
+## Requirements
 
+
+[Node.js](https://nodejs.org/) 20 or newer and a terminal with true-color support (iTerm2, Kitty, WezTerm, Ghostty, Windows Terminal, GNOME Terminal…).
 
 ## Installation
 
@@ -67,60 +71,114 @@ $ npm i -g cli-github
 
 ## Usage
 
+```sh
+$ github                  # your dashboard
+$ github torvalds         # a profile
+$ github nodejs/node      # a repository
+$ github nodejs/node#1    # an issue or pull request
 ```
-$ github
-```
+
+### Authentication
 
 
-Use the following key shortcuts to access different GitHub resources:
-
-### News Feed
+CLI GitHub uses the first of these that works:
 
 
- - <kbd>SHIFT</kbd> + <kbd>C</kbd>: Create a new repository on GitHub.
- - <kbd>SHIFT</kbd> + <kbd>P</kbd>: Visit GitHub profiles (default: your GitHub profile).
- - <kbd>SHIFT</kbd> + <kbd>I</kbd>: View the open issues that are assigned to you.
- - <kbd>SHIFT</kbd> + <kbd>R</kbd>: View the open pull requests that created by you.
- - <kbd>SHIFT</kbd> + <kbd>←</kbd>: Go back in history
- - <kbd>SHIFT</kbd> + <kbd>→</kbd>: Go forth in history
-
-### Profile
+ 1. the `GITHUB_TOKEN` or `GH_TOKEN` environment variable
+ 2. the token saved in `~/.github-config.json` (also used by 1.x)
+ 3. the [GitHub CLI](https://cli.github.com/) login (`gh auth token`)
 
 
- - <kbd>SHIFT</kbd> + <kbd>R</kbd>: Fetch user's followers.
- - <kbd>SHIFT</kbd> + <kbd>N</kbd>: Fetch user's following.
- - <kbd>SHIFT</kbd> + <kbd>M</kbd>: Fetch the organization members.
+If none of them works, you are asked for a [personal access token](https://github.com/settings/tokens/new?description=CLI%20GitHub&scopes=repo,read:org,notifications,user,delete_repo). It is saved to `~/.github-config.json` with `0600` permissions. Press <kbd>L</kbd> in the app to log out.
 
-### User List
+## Keyboard shortcuts
 
 
- - <kbd>SHIFT</kbd> + <kbd>P</kbd>: Visit GitHub profiles (default: your GitHub profile).
+Press <kbd>?</kbd> anywhere to see the shortcuts.
+
+### Navigation
+
+| Key | Action |
+| --- | ------ |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Move or scroll (also `j` / `k`) |
+| <kbd>⏎</kbd> | Open the selected item |
+| <kbd>Esc</kbd> | Go back (also `Backspace` and `<`) |
+| <kbd>></kbd> | Go forward |
+| <kbd>Tab</kbd> | Next tab (also `→`, `l`, `]`; `1`–`9` jump to a tab) |
+| <kbd>g</kbd> <kbd>G</kbd> | Top / bottom |
+| <kbd>Space</kbd> | Page down (`Ctrl+D` / `Ctrl+U` for half pages) |
+
+### Go to
+
+| Key | Action |
+| --- | ------ |
+| <kbd>d</kbd> | Dashboard |
+| <kbd>e</kbd> | Explore trending repositories |
+| <kbd>n</kbd> | Notifications |
+| <kbd>i</kbd> | Your issues |
+| <kbd>p</kbd> | Your pull requests |
+| <kbd>u</kbd> | Your profile |
+| <kbd>/</kbd> | Search |
+| <kbd>:</kbd> | Go to a user, `owner/repo`, `owner/repo#123` or a GitHub URL |
+
+### Actions
+
+| Key | Action |
+| --- | ------ |
+| <kbd>o</kbd> | Open the current page in the browser |
+| <kbd>y</kbd> | Copy the current URL |
+| <kbd>r</kbd> | Refresh |
+| <kbd>C</kbd> | Create a repository |
+| <kbd>s</kbd> | Star / unstar (repository) |
+| <kbd>f</kbd> | Follow / unfollow (profile) |
+| <kbd>c</kbd> | Copy the clone command (repository) or file contents (file) |
+| <kbd>t</kbd> | Cycle open / closed / all (repository issues and pull requests) |
+| <kbd>m</kbd> <kbd>M</kbd> | Mark read / mark all read (notifications) |
+| <kbd>a</kbd> <kbd>A</kbd> | Next / previous language (explore) |
+| <kbd>L</kbd> | Log out |
+| <kbd>q</kbd> | Quit |
 
 ## Screenshots
 
-### Splashscreen
+### Dashboard
 
-![](/screenshots/splashscreen.png "")
+![](/screenshots/dashboard.png "Activity feed with your profile in the sidebar")
 
-### News Feed
+### Contributions
 
-![](/screenshots/news-feed.png "")
-
-### Create repository
-
-![](/screenshots/create-repo.png "")
+![](/screenshots/contributions.png "Contribution heatmap, streaks and highlights")
 
 ### Profile
 
-![](/screenshots/profile.png "")
+![](/screenshots/profile.png "Profile with avatar, pinned repositories and contribution graph")
 
-### Issues
+### Repository
 
-![](/screenshots/issues.png "")
+![](/screenshots/repo.png "Repository with README, languages and topics")
 
-### Pull Requests
+### Source code
 
-![](/screenshots/pull-requests.png "")
+![](/screenshots/code.png "Syntax-highlighted file viewer")
+
+### Pull request
+
+![](/screenshots/pull-request.png "Pull request conversation")
+
+### Diff
+
+![](/screenshots/diff.png "Colored pull request diff")
+
+### Search
+
+![](/screenshots/search.png "Searching repositories")
+
+### Explore
+
+![](/screenshots/explore.png "Trending repositories by language")
+
+### Keyboard shortcuts overlay
+
+![](/screenshots/help.png "Keyboard shortcuts")
 ## :question: Get Help
 
 There are a few ways to get help:
