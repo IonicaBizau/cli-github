@@ -6,32 +6,22 @@
 
                                     ..    ..::..    ..
                                   ..  ,,LLCCCCCCLL,,  ..
-                                    ,,CCCCCCCCCCCCCC,,
                                     LLCC,,iiiiii,,CCLL
                                   ,,CCCC          CCCC,,
                                   ::CCLL  ......  ffCC::
                                   ,,CCCC    ..    CCCC,,
                                     CCCCLLii  ;;LLCCCC
-                                    ;;CCffii  ttCCCC;;
                                   ..  ;;CC11  11CC;;  ..
                                     ..  ....  ....  ..
 
 
 
-
-
-
-
              :1ffftti,                .:::.    ,:::              :::,
            tCCCCCCCCCL  fCCf   .... . 1CCC1    LCCC,            ,CCCL .
-          LCCCCLtttfL; .CCCC. ,CCCf . 1CCCt .. CCCC,            ,CCCL
          1CCCC.         ;ff;  ;CCCL,; 1CCC1    LCCC..;:;.  .;:;.,CCCL,i11;
-         LCCC;  ;iiiii, CCCC.CCCCCCCC:iCCCCLLLLCCCC tCCCi  tCCCi.CCCCCCCCCC;
          LCCC:  CCCCCCf CCCC fLCCCCff.1CCCCCCCCCCCC tCCCi  tCCCi.CCCC1itCCCC
-         LCCC;  tfLCCCt CCCC  ,CCCL . 1CCCf:;;:CCCC tCCCi  tCCCi.CCCL . LCCC:
          iCCCC.   iCCCt CCCC  :CCCL . 1CCC1    LCCC tCCCi  1CCCi.CCCL . LCCC:
           LCCCCLffLCCCf CCCC  .CCCCi1 1CCC1 .  CCCC tCCCLi1LCCCi.CCCC1itCCCC
-           1CCCCCCCCCC1 CCCC   tCCCCC;iCCC1    LCCC..CCCCCCCCCCi.CCCCCCCCCC:
              .;1tt1i:   :;;:    ,i11i..;;;.    :;;;   :1t1i,.;;. ;;:.;111;
 ```
 
@@ -59,7 +49,7 @@ Then, run `github --help` to see what the CLI tool can do.
 
 ```
 $ github --help
-cli-github 2.0.0 — A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
+cli-github 2.1.0 — A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
 
 Usage:
   github                  open your dashboard
