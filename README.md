@@ -43,6 +43,39 @@
 
 > A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
 
+## :cloud: Installation
+
+You can install the package globally and use it as a command line tool:
+
+```sh
+# Using npm
+npm install --global cli-github
+
+# Using yarn
+yarn global add cli-github
+```
+
+Then, run `github --help` to see what the CLI tool can do.
+
+```
+$ github --help
+cli-github 2.0.0 — A fancy GitHub client for the command line: browse your feed, profiles, repositories, code, issues, pull requests and more.
+
+Usage:
+  github                  open your dashboard
+  github <user>           open a profile          (e.g. github torvalds)
+  github <owner/repo>     open a repository       (e.g. github nodejs/node)
+  github <owner/repo#N>   open an issue or PR     (e.g. github nodejs/node#1)
+
+Options:
+  -h, --help              show this help
+  -v, --version           show the version
+
+Authentication: GITHUB_TOKEN, GH_TOKEN, ~/.github-config.json or the gh CLI;
+otherwise you are asked for a personal access token.
+Inside the app press ? for keyboard shortcuts.
+```
+
 ![](/screenshots/demo.gif "CLI GitHub demo")
 
 ## Features
